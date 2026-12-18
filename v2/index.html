@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>烘焙大作戰 V2.0 開發版</title>
-  <script type="module" crossorigin src="./assets/game-zndlAHSm.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/icons-CCSo8udy.js">
-  <link rel="stylesheet" crossorigin href="./assets/icons-DFVKFuCH.css">
+  <script type="module" crossorigin src="./assets/game-DnUbMHSA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-e_lr-Yo2.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DUJiTAeZ.css">
 </head>
 <body>
   <!-- 3D 畫布與世界浮動標籤 -->
@@ -20,12 +20,17 @@
       <div class="clock-box">
         <span id="ui-day">第 1 天</span>
         <strong id="ui-clock">08:00</strong>
+        <span id="ui-wave" class="wave-tag hud-hide-mobile" title="目前客流波段">🌅 暖機</span>
         <div class="mini-bar"><div id="ui-day-bar" class="mini-bar-fill"></div></div>
       </div>
       <div class="btn-group">
         <button id="btn-pause" class="icon-btn" title="暫停/繼續 (Space)">⏸</button>
         <button id="btn-spd-1" class="icon-btn active" title="正常速度">1x</button>
         <button id="btn-spd-2" class="icon-btn" title="兩倍速">2x</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-store-open" class="icon-btn store-open-btn" title="切換營業中／暫停接客（暫停後不放新客人進門，場內客人照常結帳）">🟢<span class="btn-label-mobile-hide"> 營業中</span></button>
+        <button id="btn-promo" class="icon-btn promo-btn" title="開啟 60 秒限時 8 折促銷：結帳全面 8 折，客流量大幅增加">📣<span class="btn-label-mobile-hide"> 8折促銷</span></button>
       </div>
     </div>
 
@@ -154,12 +159,12 @@
         <div class="title-actions">
           <button id="title-guide" class="secondary-btn" title="另開說明視窗">📖 遊戲說明</button>
           <button id="title-audio" class="secondary-btn" aria-haspopup="dialog">🔊 聲音設定</button>
+          <nav class="game-versions" aria-label="遊戲版本">
+            <a id="version-one" href="./v1/index.html" target="_blank" rel="noopener" title="另開第一版遊戲">歷史版本 · V1.0 ↗</a>
+            <span>V2.0 開發版</span>
+          </nav>
           <button id="btn-start-game" class="primary-btn">開始營業 ▶</button>
         </div>
-        <nav class="game-versions" aria-label="遊戲版本">
-          <a id="version-one" href="./v1/index.html" target="_blank" rel="noopener" title="另開第一版遊戲">歷史版本 · V1.0 ↗</a>
-          <span>V2.0 開發版</span>
-        </nav>
       </div>
     </div>
   </div>
