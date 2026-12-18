@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>烘焙大作戰・完整遊戲說明</title>
+  <script type="module" crossorigin src="./assets/guide-BEAtwxqn.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-CCSo8udy.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DFVKFuCH.css">
+</head>
+<body>
+  <!-- 完整遊戲說明視窗（首頁與系統選單共用） -->
+  <main class="guide-page">
+    <div class="result-card guide-card" aria-labelledby="guide-title">
+      <div class="guide-header">
+        <h2 id="guide-title">📖 烘焙大作戰・完整遊戲說明</h2>
+        <button id="btn-help-x" class="small-btn" type="button" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="guide-tabs" role="tablist">
+        <button class="guide-tab active" id="tab-flow" aria-controls="pane-flow" data-guide-tab="flow" role="tab" aria-selected="true"><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-book"/></svg> 玩法與規則</button>
+        <button class="guide-tab" id="tab-controls" aria-controls="pane-controls" data-guide-tab="controls" role="tab" aria-selected="false">🖱️ 操作與介面</button>
+        <button class="guide-tab" id="tab-starter" aria-controls="pane-starter" data-guide-tab="starter" role="tab" aria-selected="false"><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-staff"/></svg> 新手開局建議</button>
+        <button class="guide-tab" id="tab-tips" aria-controls="pane-tips" data-guide-tab="tips" role="tab" aria-selected="false"><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-spark"/></svg> 經營秘訣</button>
+      </div>
+
+      <div class="guide-scroll" tabindex="0">
+        <!-- 分頁 1：玩法與規則 -->
+        <section class="guide-pane" role="tabpanel" id="pane-flow" aria-labelledby="tab-flow" data-guide-pane="flow">
+          <div class="guide-section-title">🔄 烘焙店營運循環圖解</div>
+          <ol class="guide-flow" aria-label="烘焙店五步驟營運循環圖">
+            <li>
+              <span class="step-num">1</span>
+              <img  src="./assets/ingredients/M01_flour_high.png" alt="" width="68" height="68">
+              <h3>採購原料</h3>
+              <div>選購麵粉／奶油等<br>於購物清單一次送出</div>
+              <strong>存入倉庫 (V)</strong>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <img  src="./assets/equipment/oven_single.png" alt="" width="68" height="68">
+              <h3>烤箱排程</h3>
+              <div>指定麵包配方 +1/+5<br>建議開啟「自動續烤」</div>
+              <strong>自動持續補貨</strong>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <img  src="./assets/equipment/display_wood.png" alt="" width="68" height="68">
+              <h3>領料與上架</h3>
+              <div>店員到倉庫取料<br>投料烘烤並端上展櫃</div>
+              <strong>全程自動運作</strong>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <img  src="./assets/breads/B08_croissant.png" alt="" width="68" height="68">
+              <h3>顧客挑選</h3>
+              <div>客人進店選購麵包<br>展櫃全空會直接離開</div>
+              <strong>保持架上有貨！</strong>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <img  src="./assets/equipment/register_standard.png" alt="" width="68" height="68">
+              <h3>收銀結帳</h3>
+              <div>店員於收銀台結帳<br>立即入帳增加結餘</div>
+              <strong>賺取利潤擴大規模</strong>
+            </li>
+          </ol>
+
+          <div class="guide-grid-2">
+            <div class="guide-box">
+              <h4>🏆 過關與失敗條件</h4>
+              <ul>
+                <li><strong>過關條件（二擇一）</strong>：達成該關卡的<strong>「經營天數」</strong>或<strong>「手頭結餘」</strong>任一項，即可通關！</li>
+                <li><strong>每日結算（20:00 打烊）</strong>：固定扣除<strong>店面房租</strong>與<strong>店員日薪（$120/人）</strong>，並顯示今日營收與銷售排行。</li>
+                <li><strong>失敗條件</strong>：日結後結餘為負數，或現金不足以再進貨與生產，則闖關失敗。</li>
+                <li><strong>時間流速</strong>：1 個遊戲日（08:00–20:00）＝實際 10 分鐘（1x），可切 2x 倍速或按 <code>Space</code> 暫停。</li>
+              </ul>
+            </div>
+            <div class="guide-box">
+              <h4>📊 5 大關卡目標一覽</h4>
+              <div class="guide-table-wrap"><table class="guide-table">
+                <thead>
+                  <tr><th>關卡</th><th class="num">開局資金</th><th class="num">日租</th><th class="num">過關目標（擇一）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>第 1 關・巷口小確幸</td><td class="num">$10,000</td><td class="num">$150</td><td class="num">10 天 ／ $20,000</td></tr>
+                  <tr><td>第 2 關・社區人氣店</td><td class="num">$15,000</td><td class="num">$250</td><td class="num">20 天 ／ $35,000</td></tr>
+                  <tr><td>第 3 關・商圈旗艦館</td><td class="num">$22,000</td><td class="num">$400</td><td class="num">30 天 ／ $60,000</td></tr>
+                  <tr><td>第 4 關・百貨精品櫃</td><td class="num">$30,000</td><td class="num">$600</td><td class="num">40 天 ／ $100,000</td></tr>
+                  <tr><td>第 5 關・傳奇烘焙王</td><td class="num">$45,000</td><td class="num">$850</td><td class="num">50 天 ／ $160,000</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 分頁 2：操作與介面 -->
+        <section class="guide-pane hidden" role="tabpanel" id="pane-controls" aria-labelledby="tab-controls" data-guide-pane="controls">
+          <div class="guide-section-title">🖱️ 滑鼠、鍵盤與觸控操作圖解</div>
+          <div class="guide-devices">
+            <svg viewBox="5 5 374 188" width="100%" role="img" aria-label="滑鼠鍵盤操作圖解">
+              <!-- 左側：電腦滑鼠 + 鍵盤 -->
+              <rect x="8" y="8" width="368" height="182" rx="14" fill="#fff9ee" stroke="#dfcaa4" stroke-width="1.8"/>
+              <text x="24" y="32" font-size="14" font-weight="800" fill="#5c3a21">💻 電腦版操作（滑鼠＋鍵盤）</text>
+              <!-- 滑鼠圖示 -->
+              <rect x="30" y="48" width="66" height="96" rx="30" fill="#fdf1da" stroke="#7a4c28" stroke-width="2.2"/>
+              <path d="M63,48 L63,92" stroke="#7a4c28" stroke-width="2"/>
+              <path d="M30,92 L96,92" stroke="#7a4c28" stroke-width="2"/>
+              <path d="M32,78 C32,56 44,49 62,49 L62,91 L32,91 Z" fill="#f5b942" opacity="0.65"/>
+              <path d="M64,49 C82,49 94,56 94,78 L94,91 L64,91 Z" fill="#58b878" opacity="0.55"/>
+              <rect x="59" y="61" width="8" height="18" rx="4" fill="#5c3a21"/>
+              <text x="47" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3a2314">左</text>
+              <text x="79" y="83" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e5631">右</text>
+              <text x="63" y="160" text-anchor="middle" font-size="11" fill="#6b4a2e">滾輪：縮放鏡頭</text>
+              <!-- 滑鼠文字說明 -->
+              <text x="112" y="64" font-size="12.5" font-weight="800" fill="#a65c17">● 左鍵拖曳地板</text>
+              <text x="124" y="81" font-size="11.5" fill="#4d321d">平移店面視角</text>
+              <text x="112" y="102" font-size="12.5" font-weight="800" fill="#a65c17">● 左鍵按住店員</text>
+              <text x="124" y="119" font-size="11.5" fill="#4d321d">直接拖曳調度（放收銀台即收銀）</text>
+              <text x="112" y="140" font-size="12.5" font-weight="800" fill="#2f8548">● 右鍵拖曳</text>
+              <text x="124" y="157" font-size="11.5" fill="#4d321d">360° 旋轉視角與調整俯仰角</text>
+              <!-- 鍵盤快捷鍵列 -->
+              <rect x="24" y="166" width="336" height="18" rx="5" fill="#f3e4c9"/>
+              <text x="192" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4d321d">快捷鍵：[R] 旋轉設備 ｜ [Esc] 取消 ｜ [Space] 暫停／繼續</text>
+
+              </svg>
+            <svg viewBox="383 5 372 188" width="100%" role="img" aria-label="觸控操作圖解">
+              <!-- 右側：手機／觸控 -->
+              <rect x="386" y="8" width="366" height="182" rx="14" fill="#fff9ee" stroke="#dfcaa4" stroke-width="1.8"/>
+              <text x="402" y="32" font-size="14" font-weight="800" fill="#5c3a21">📱 手機／平板觸控操作</text>
+              <!-- 手機框圖示 -->
+              <rect x="406" y="48" width="66" height="114" rx="12" fill="#3a2314" stroke="#7a4c28" stroke-width="2"/>
+              <rect x="412" y="58" width="54" height="92" rx="6" fill="#f6ead4"/>
+              <circle cx="430" cy="96" r="8" fill="#f5b942" stroke="#8a5214" stroke-width="1.5"/>
+              <circle cx="448" cy="112" r="8" fill="#f5b942" stroke="#8a5214" stroke-width="1.5"/>
+              <path d="M423,89 L417,83 M455,119 L461,125" stroke="#b86b1b" stroke-width="2" stroke-linecap="round"/>
+              <text x="439" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5c3a21">雙指操作</text>
+              <!-- 觸控文字說明 -->
+              <text x="488" y="66" font-size="12.5" font-weight="800" fill="#2f8548">● 雙指拖曳／捏合／旋轉</text>
+              <text x="500" y="83" font-size="11.5" fill="#4d321d">平移畫面、縮放與旋轉 3D 視角</text>
+              <text x="488" y="106" font-size="12.5" font-weight="800" fill="#a65c17">● 單指點擊與拖曳</text>
+              <text x="500" y="123" font-size="11.5" fill="#4d321d">點選設備管理、長按拖曳店員</text>
+              <text x="488" y="146" font-size="12.5" font-weight="800" fill="#a65c17">● 兩段式擺放設備</text>
+              <text x="500" y="163" font-size="11.5" fill="#4d321d">點地板預覽位置 → 按「確認放置」</text>
+            </svg>
+          </div>
+
+          <div class="guide-section-title"><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-home"/></svg> 遊戲畫面配置說明</div>
+          <div class="guide-diagram">
+            <svg viewBox="0 0 760 190" width="100%" role="img" aria-label="遊戲介面配置圖解">
+              <!-- 外框 -->
+              <rect x="8" y="6" width="744" height="178" rx="14" fill="#533725" stroke="#c89342" stroke-width="2"/>
+              <!-- 頂部 HUD -->
+              <rect x="18" y="14" width="724" height="28" rx="8" fill="#3a2314" stroke="#f5b942" stroke-width="1.3"/>
+              <text x="380" y="32" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffe3a8">① 頂部狀態列：關卡 ｜ 天數與時鐘 ｜ ⏸ 1x 2x ｜ 收入・支出・結餘 ｜ 🏆 目標 ｜ 倉庫・上架・店員 ｜ ⚙️ 系統</text>
+              <!-- 中上功能列 -->
+              <rect x="218" y="48" width="324" height="24" rx="12" fill="#3a2314" stroke="#f5b942" stroke-width="1.2"/>
+              <text x="380" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#fff7e8">② 主選單：設備 ｜ 人員 ｜ 採購 ｜ 生產 ｜ 收支</text>
+              <!-- 左側庫存面板 -->
+              <rect x="18" y="48" width="184" height="126" rx="10" fill="#3a2314" stroke="#d9a54c" stroke-width="1.2"/>
+              <text x="110" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffd875">③ 左側：食材庫存</text>
+              <text x="110" y="88" text-anchor="middle" font-size="10.5" fill="#f3e2ca">預設收合，點開可看</text>
+              <text x="110" y="104" text-anchor="middle" font-size="10.5" fill="#f3e2ca">12 種原料存量與丟棄</text>
+              <rect x="28" y="116" width="164" height="48" rx="7" fill="#5a3922" stroke="#f5b942" stroke-width="1"/>
+              <text x="110" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#ffe3a8">🛒 購物清單</text>
+              <text x="110" y="154" text-anchor="middle" font-size="10.5" fill="#d9f7e1">選好材料在此一次送出</text>
+              <!-- 中央 3D 舞台 -->
+              <rect x="214" y="80" width="332" height="94" rx="10" fill="#8b6242" stroke="#dfcaa4" stroke-dasharray="5 3" stroke-width="1.2"/>
+              <text x="380" y="122" text-anchor="middle" font-size="14" font-weight="800" fill="#fff8e9">🏠 3D 烘焙店面場景</text>
+              <text x="380" y="144" text-anchor="middle" font-size="11" fill="#ffe9c7">點擊設備可免費移動／拆除；左鍵可直接拖曳店員</text>
+              <!-- 右側烤箱與選取面板 -->
+              <rect x="558" y="48" width="184" height="126" rx="10" fill="#3a2314" stroke="#d9a54c" stroke-width="1.2"/>
+              <text x="650" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffd875">④ 右側：烤箱進度</text>
+              <text x="650" y="88" text-anchor="middle" font-size="10.5" fill="#f3e2ca">即時監看所有烤箱進度</text>
+              <text x="650" y="104" text-anchor="middle" font-size="10.5" fill="#f3e2ca">快速排程／移動／拆除</text>
+              <rect x="568" y="116" width="164" height="48" rx="7" fill="#5a3922" stroke="#f5b942" stroke-width="1"/>
+              <text x="650" y="136" text-anchor="middle" font-size="11" font-weight="800" fill="#ffe3a8">📌 選取設備詳情</text>
+              <text x="650" y="154" text-anchor="middle" font-size="10.5" fill="#f3e2ca">點選展櫃／收銀台顯示</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 分頁 3：新手開局建議 -->
+        <section class="guide-pane hidden" role="tabpanel" id="pane-starter" aria-labelledby="tab-starter" data-guide-pane="starter">
+          <div class="guide-section-title"><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-build"/></svg> 推薦黃金動線配置圖解</div>
+          <div class="guide-diagram">
+            <svg viewBox="0 0 760 220" width="100%" role="img" aria-label="推薦開局店面動線配置圖">
+              <defs>
+                <marker id="arr-staff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+                </marker>
+                <marker id="arr-cust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+                </marker>
+              </defs>
+              <!-- 店面地板 -->
+              <rect x="14" y="12" width="468" height="196" rx="14" fill="#f5e6cc" stroke="#7a4c28" stroke-width="3"/>
+              <!-- 後場灰地磚 -->
+              <rect x="18" y="16" width="460" height="58" rx="10" fill="#dfd7cc"/>
+              <text x="466" y="34" text-anchor="end" font-size="11" font-weight="700" fill="#6b5b4b">後場烘焙區（靠牆擺放）</text>
+
+              <!-- 倉庫 -->
+              <rect x="30" y="24" width="90" height="42" rx="8" fill="#8b5a2b" stroke="#4a2c12" stroke-width="1.8"/>
+              <text x="75" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">📦 倉庫</text>
+              <!-- 烤箱 1 & 2 -->
+              <rect x="140" y="24" width="100" height="42" rx="8" fill="#e67e22" stroke="#8a440b" stroke-width="1.8"/>
+              <text x="190" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🔥 烤箱 #1</text>
+              <rect x="256" y="24" width="100" height="42" rx="8" fill="#e67e22" stroke="#8a440b" stroke-width="1.8"/>
+              <text x="306" y="49" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🔥 烤箱 #2</text>
+
+              <!-- 展示櫃 x3 -->
+              <rect x="92" y="102" width="92" height="34" rx="7" fill="#c9853b" stroke="#6b3f15" stroke-width="1.6"/>
+              <text x="138" y="123" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">🥐 展示櫃 1</text>
+              <rect x="196" y="102" width="92" height="34" rx="7" fill="#c9853b" stroke="#6b3f15" stroke-width="1.6"/>
+              <text x="242" y="123" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">🥐 展示櫃 2</text>
+              <rect x="300" y="102" width="92" height="34" rx="7" fill="#c9853b" stroke="#6b3f15" stroke-width="1.6"/>
+              <text x="346" y="123" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">🥐 展示櫃 3</text>
+
+              <!-- 收銀台 -->
+              <rect x="358" y="156" width="104" height="38" rx="8" fill="#2e8b57" stroke="#185232" stroke-width="1.8"/>
+              <text x="410" y="179" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">💵 收銀台</text>
+
+              <!-- 大門入口 -->
+              <rect x="130" y="198" width="108" height="16" rx="5" fill="#c0392b"/>
+              <text x="184" y="210" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">🚪 顧客大門入口</text>
+
+              <!-- 店員動線箭頭（橘虛線） -->
+              <path d="M122,45 L138,45" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-staff)"/>
+              <path d="M190,68 L190,85 L145,99" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-staff)"/>
+              <path d="M306,68 L306,85 L340,99" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-staff)"/>
+
+              <!-- 顧客動線箭頭（藍虛線） -->
+              <path d="M184,196 L184,162 L242,140" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-cust)"/>
+              <path d="M270,138 L310,174 L354,174" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-cust)"/>
+
+              <!-- 右側圖例與重點 -->
+              <rect x="494" y="12" width="254" height="196" rx="14" fill="#fff9ee" stroke="#dfcaa4" stroke-width="1.8"/>
+              <text x="510" y="36" font-size="13.5" font-weight="800" fill="#5c3a21">✨ 黃金動線三大原則</text>
+              <line x1="510" y1="54" x2="544" y2="54" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="552" y="58" font-size="11.5" font-weight="700" fill="#9a4e05">店員動線（越短越好）</text>
+              <text x="510" y="76" font-size="11.5" fill="#4d321d">1. 倉庫緊鄰烤箱，省去來回領料時間</text>
+              <text x="510" y="94" font-size="11.5" fill="#4d321d">2. 展示櫃排在烤箱正前方，轉身即上架</text>
+
+              <line x1="510" y1="116" x2="544" y2="116" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <text x="552" y="120" font-size="11.5" font-weight="700" fill="#1d4ed8">顧客動線（單向不塞車）</text>
+              <text x="510" y="138" font-size="11.5" fill="#4d321d">3. 進門先看到展櫃，拿完就近去收銀台</text>
+              <text x="510" y="156" font-size="11.5" fill="#4d321d">4. 設備間保留 1～2 格走道，避免卡住</text>
+
+              <rect x="508" y="168" width="226" height="28" rx="8" fill="#fef0c7" stroke="#e2a84b" stroke-width="1.2"/>
+              <text x="621" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7a4408">💡 點「設備 → 一鍵開局配置」直接套用！</text>
+            </svg>
+          </div>
+
+          <div class="guide-steps">
+            <div class="guide-step">
+              <span class="step-num">1</span>
+              <div><strong>先按「✨ 一鍵開局配置」</strong>：進入遊戲後打開「🏗️ 設備」按下此按鈕，系統會自動擺好收銀台×1、烤箱×2、展示櫃×3、倉庫×1、店員×1，快速進入營業狀態。</div>
+            </div>
+            <div class="guide-step">
+              <span class="step-num">2</span>
+              <div><strong>首批進貨買「基礎 4 料」</strong>：打開「📦 採購」，先選購 <b>高筋麵粉、奶油、砂糖、鮮奶</b> 各 1～2 包，再展開左側「🛒 購物清單」按下「送出購物」。</div>
+            </div>
+            <div class="guide-step">
+              <span class="step-num">3</span>
+              <div><strong>雙烤箱開工＋自動續烤</strong>：打開「🔥 生產」，烤箱 1 排程 <b>奶油餐包</b>（3 秒出爐最快補架），烤箱 2 排程 <b>鮮奶哈斯</b>（利潤高），並確認兩台皆為 <b>自動續烤：開啟</b>。</div>
+            </div>
+            <div class="guide-step">
+              <span class="step-num">4</span>
+              <div><strong>第 2 天起擴編分工</strong>：手頭資金穩定後再招募第 2 名店員，於「👨‍🍳 人員」指派 <b>1 位收銀 + 1 位烘焙</b>，人潮湧入時才不會一邊排隊、一邊斷貨。</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 分頁 4：經營秘訣 -->
+        <section class="guide-pane hidden" role="tabpanel" id="pane-tips" aria-labelledby="tab-tips" data-guide-pane="tips">
+          <div class="guide-tips-grid">
+            <div class="guide-tip-card">
+              <h4><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-build"/></svg> 設備免費移動、拆除退 70%</h4>
+              <p>隨時點選場上設備即可免費調整位置；中後期想換成「雙層對流烤箱」、「玻璃展示櫃」或「大型倉儲櫃」時，拆除舊設備可退還 70% 費用。</p>
+            </div>
+            <div class="guide-tip-card">
+              <h4><svg class="bakery-icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#bakery-loaf"/></svg> 展櫃全空顧客會立刻離開</h4>
+              <p>只要店內展示櫃沒有麵包，進門的客人會馬上轉身離開！保持「自動續烤」開啟並提早補齊常用原料，是維持高營收的關鍵。</p>
+            </div>
+            <div class="guide-tip-card">
+              <h4>💰 留意房租與店員日薪</h4>
+              <p>每天 20:00 都會固定扣除房租與店員薪資。不要一開始就雇用過多店員，可隨時開「📊 收支」查看各款麵包的銷量與毛利排行。</p>
+            </div>
+            <div class="guide-tip-card">
+              <h4>👨‍🍳 滑鼠直接拖曳救援</h4>
+              <p>若收銀台大排長龍或員工在走道互相禮讓，直接用滑鼠左鍵按住店員拉到收銀台旁，放下後就會立刻面朝櫃檯開始結帳。</p>
+            </div>
+            <div class="guide-tip-card">
+              <h4>🗑️ 倉庫滿了可丟棄舊料</h4>
+              <p>當倉庫空間不足以進貨高階原料時，可在「採購」卡片按紅色 <b>-1</b> 或左側庫存按 <b>🗑️</b>，丟棄用不到的低階材料騰出空間。</p>
+            </div>
+            <div class="guide-tip-card">
+              <h4>⏸️ 善用暫停與 2x 倍速</h4>
+              <p>調整擺設、規劃菜單或大量進貨時，按 <b>Space</b> 暫停從容操作；流程順暢後切到 <b>2x</b> 倍速，輕鬆衝刺天數與現金目標！</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-help-close" class="primary-btn">知道了</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
