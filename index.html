@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>烘焙大作戰 | 3D 烘焙坊經營模擬</title>
+  <script type="module" crossorigin src="./assets/index-CcylaLrw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DyHSkT3C.css">
+</head>
+<body>
+  <!-- 3D 畫布與世界浮動標籤 -->
+  <div id="canvas-container"></div>
+  <div id="overlay-layer"></div>
+
+  <!-- 頂部 HUD -->
+  <header class="hud-top">
+    <div class="hud-group">
+      <span id="ui-stage-name" class="pill pill-stage">第 1 關・巷口小確幸</span>
+      <div class="clock-box">
+        <span id="ui-day">第 1 天</span>
+        <strong id="ui-clock">08:00</strong>
+        <div class="mini-bar"><div id="ui-day-bar" class="mini-bar-fill"></div></div>
+      </div>
+      <div class="btn-group">
+        <button id="btn-pause" class="icon-btn" title="暫停/繼續 (Space)">⏸</button>
+        <button id="btn-spd-1" class="icon-btn active" title="正常速度">1x</button>
+        <button id="btn-spd-2" class="icon-btn" title="兩倍速">2x</button>
+      </div>
+    </div>
+
+    <div class="hud-group goal-group">
+      <div class="cash-readout">
+        <span class="label">💰 現金 / 目標</span>
+        <strong id="ui-cash">$10,000 / $25,000</strong>
+      </div>
+      <div class="goal-bar"><div id="ui-goal-bar" class="goal-bar-fill"></div></div>
+    </div>
+
+    <div class="hud-group">
+      <div class="stat-chip" title="倉庫材料體積使用量">
+        <span>📦 倉庫</span>
+        <strong id="ui-storage">0 / 0 V</strong>
+      </div>
+      <div class="stat-chip" title="展示櫃可售麵包數">
+        <span>🥖 上架</span>
+        <strong id="ui-display">0 / 0</strong>
+      </div>
+      <div class="stat-chip" title="目前店員人數">
+        <span>👨‍🍳 店員</span>
+        <strong id="ui-staff-count">0 人</strong>
+      </div>
+      <div class="btn-group">
+        <button id="btn-cam-reset" class="icon-btn" title="重置視角｜右鍵拖曳旋轉、滾輪縮放、左鍵平移｜單指旋轉、雙指縮放與平移">🎯</button>
+        <button id="btn-mute" class="icon-btn" title="開關音效">🔊</button>
+        <button id="btn-menu" class="icon-btn" title="關卡選單">🏠</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 建造模式提示條 -->
+  <div id="build-banner" class="build-banner hidden">
+    <span id="build-banner-text">安置模式：左鍵放置 ｜ R 鍵旋轉 ｜ 右鍵或 Esc 取消</span>
+    <button id="btn-build-rot" class="small-btn">↻ 旋轉 (R)</button>
+    <button id="btn-build-cancel" class="small-btn danger">✕ 取消</button>
+  </div>
+
+  <!-- 右側統一控制欄（烤箱進度 + 選取設備操作） -->
+  <div class="right-column">
+    <aside id="oven-panel" class="oven-panel">
+      <div class="inv-header">
+        <strong>🔥 烤箱進度 (<span id="oven-count-badge">0 台</span>)</strong>
+        <button id="btn-oven-toggle" class="mini-toggle" title="收合/展開">▾</button>
+      </div>
+      <div id="oven-progress-list" class="oven-progress-list"></div>
+    </aside>
+
+    <!-- 選取非烤箱設備時顯示於同一欄下方 -->
+    <aside id="selected-card" class="selected-card hidden"></aside>
+  </div>
+
+  <!-- 左側即時食材庫存面板（顯示全部 12 種食材庫存量） -->
+  <aside id="inventory-panel" class="inventory-panel">
+    <div class="inv-header">
+      <strong>📦 食材庫存 (<span id="inv-total-vol">0/0V</span>)</strong>
+      <button id="btn-inv-toggle" class="mini-toggle" title="收合/展開">▾</button>
+    </div>
+    <div id="inv-list" class="inv-list"></div>
+    <div id="inv-cart-footer" class="inv-cart-footer hidden"></div>
+  </aside>
+
+  <!-- 提示訊息區 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 底部操作面板 -->
+  <section class="dock-wrap">
+    <div id="drawer" class="drawer hidden">
+      <div class="drawer-header">
+        <strong id="drawer-title">面板</strong>
+        <button id="btn-drawer-close" class="small-btn">收合 ▾</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+
+    <nav class="dock-tabs">
+      <button class="dock-tab" data-tab="build">🏗️ 設備建造</button>
+      <button class="dock-tab" data-tab="staff">👨‍🍳 人員管理</button>
+      <button class="dock-tab" data-tab="ingredients">📦 原料採購</button>
+      <button class="dock-tab" data-tab="oven">🔥 烤箱排程 (20配方)</button>
+      <button class="dock-tab" data-tab="finance">📊 財務報表</button>
+    </nav>
+  </section>
+
+  <!-- 開場標題與關卡選擇畫面 -->
+  <div id="title-modal" class="modal-backdrop">
+    <div class="title-card">
+      <div class="title-banner" style="background-image: url('./assets/bakery_title-_MiL4tdu.png')">
+        <div class="title-overlay">
+          <h1>🥐 烘焙大作戰</h1>
+          <p>3D 溫馨烘焙坊經營模擬・設備安置 × 20種麵包配方 × 即時收銀排隊</p>
+        </div>
+      </div>
+      <div class="title-body">
+        <h3>選擇挑戰關卡</h3>
+        <div id="stage-list" class="stage-grid"></div>
+        <div class="title-actions">
+          <button id="btn-start-game" class="primary-btn">開始營業 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 過關 / 結算視窗 -->
+  <div id="result-modal" class="modal-backdrop hidden">
+    <div class="result-card">
+      <h2 id="result-title">🎉 關卡達成！</h2>
+      <p id="result-desc"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <div class="title-actions">
+        <button id="btn-result-continue" class="secondary-btn">繼續自由經營</button>
+        <button id="btn-result-next" class="primary-btn">前往下一關 ▶</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
