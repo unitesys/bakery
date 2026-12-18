@@ -2,10 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>烘焙大作戰</title>
-  <script type="module" crossorigin src="./assets/index-C12fYH93.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3hB6bB3f.css">
+  <script type="module" crossorigin src="./assets/index-0QkxTCCj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CyEFSm0v.css">
 </head>
 <body>
   <!-- 3D 畫布與世界浮動標籤 -->
@@ -15,7 +15,7 @@
   <!-- 頂部 HUD -->
   <header class="hud-top">
     <div class="hud-group">
-      <span id="ui-stage-name" class="pill pill-stage">第 1 關・巷口小確幸</span>
+      <span id="ui-stage-name" class="pill pill-stage hud-hide-mobile">第 1 關・巷口小確幸</span>
       <div class="clock-box">
         <span id="ui-day">第 1 天</span>
         <strong id="ui-clock">08:00</strong>
@@ -29,22 +29,22 @@
     </div>
 
     <div class="hud-group goal-group">
-      <span class="hud-cash-item">收入 <strong id="ui-income" class="val-in">+$0</strong></span>
-      <span class="hud-cash-item">支出 <strong id="ui-expense" class="val-out">-$0</strong></span>
+      <span class="hud-cash-item hud-hide-mobile">收入 <strong id="ui-income" class="val-in">+$0</strong></span>
+      <span class="hud-cash-item hud-hide-mobile">支出 <strong id="ui-expense" class="val-out">-$0</strong></span>
       <span class="hud-cash-item">結餘 <strong id="ui-balance">$10,000</strong></span>
       <button id="btn-goal" class="icon-btn" title="查看本關過關目標">🏆 目標</button>
     </div>
 
     <div class="hud-group">
-      <div class="stat-chip" title="倉庫材料體積使用量">
+      <div class="stat-chip hud-hide-mobile" title="倉庫材料體積使用量">
         <span>📦 倉庫</span>
         <strong id="ui-storage">0 / 0 V</strong>
       </div>
-      <div class="stat-chip" title="展示櫃可售麵包數">
+      <div class="stat-chip hud-hide-mobile" title="展示櫃可售麵包數">
         <span>🥖 上架</span>
         <strong id="ui-display">0 / 0</strong>
       </div>
-      <div class="stat-chip" title="目前店員人數">
+      <div class="stat-chip hud-hide-mobile" title="目前店員人數">
         <span>👨‍🍳 店員</span>
         <strong id="ui-staff-count">0 人</strong>
       </div>
@@ -84,6 +84,7 @@
   <!-- 建造模式提示條 -->
   <div id="build-banner" class="build-banner hidden">
     <span id="build-banner-text">安置模式：左鍵放置 ｜ R 鍵旋轉 ｜ 右鍵或 Esc 取消</span>
+    <button id="btn-build-confirm" class="small-btn green hidden">✓ 確認放置</button>
     <button id="btn-build-rot" class="small-btn">↻ 旋轉 (R)</button>
     <button id="btn-build-cancel" class="small-btn danger">✕ 取消</button>
   </div>
