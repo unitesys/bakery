@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>烘焙大作戰</title>
-  <script type="module" crossorigin src="./assets/index-DwrvtPuR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CLcw6oEy.css">
+  <script type="module" crossorigin src="./assets/game-Bq7Q2nZU.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-OKdMnBEK.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DPmsWk6b.css">
 </head>
 <body>
   <!-- 3D 畫布與世界浮動標籤 -->
@@ -151,6 +152,7 @@
           <span>右鍵拖曳 <b>旋轉視角</b></span> ｜ <span>左鍵拖曳地板 <b>平移畫面</b></span> ｜ <span>滾輪 <b>縮放</b></span> ｜ <span>左鍵按住店員 <b>拖曳移動</b></span> ｜ <span><b>R</b> 旋轉設備</span> ｜ <span><b>Space</b> 暫停</span>
         </div>
         <div class="title-actions">
+          <button id="title-guide" class="secondary-btn" title="另開說明視窗">📖 遊戲說明</button>
           <button id="title-audio" class="secondary-btn" aria-haspopup="dialog">🔊 聲音設定</button>
           <button id="btn-start-game" class="primary-btn">開始營業 ▶</button>
         </div>
@@ -179,26 +181,6 @@
       <div id="goal-modal-body" class="help-list"></div>
       <div class="title-actions">
         <button id="btn-goal-close" class="primary-btn">知道了</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 操作說明視窗 -->
-  <div id="help-modal" class="modal-backdrop hidden">
-    <div class="result-card help-card">
-      <h2>📖 操作說明</h2>
-      <div class="help-list">
-        <div><strong>🔄 旋轉視角</strong>：按住<b>滑鼠右鍵</b>拖曳（左右 360° 旋轉、上下調整俯仰角）</div>
-        <div><strong>✋ 平移畫面</strong>：在地板空白處按住<b>滑鼠左鍵</b>拖曳</div>
-        <div><strong>🔍 縮放鏡頭</strong>：滾動<b>滑鼠滾輪</b>；點右上「⚙️ 系統」內 <b>🎯 重置視角</b> 可恢復預設</div>
-        <div><strong>📱 觸控操作</strong>：<b>雙指</b>拖曳平移畫面、<b>雙指</b>旋轉視角與捏合縮放；單指用於點擊設備與拖曳店員</div>
-        <div><strong>🏗️ 設備管理</strong>：點選設備可免費<b>移動位置</b>或<b>拆除退費 70%</b>；安置／移動時按 <b>R</b> 旋轉、右鍵或 <b>Esc</b> 取消</div>
-        <div><strong>👨‍🍳 店員調度</strong>：直接用<b>滑鼠左鍵按住店員</b>可拖曳移動（放到收銀台旁自動進入收銀並面向櫃檯）</div>
-        <div><strong>📦 原料採購</strong>：選好數量後於左側<b>🛒 購物清單</b>一次送出；倉庫滿時可按 <b>🗑️</b> 丟棄材料釋出空間</div>
-        <div><strong>⏸️ 暫停／倍速</strong>：按 <b>Space（空白鍵）</b> 暫停或繼續，上方可切換 <b>1x / 2x</b> 速度</div>
-      </div>
-      <div class="title-actions">
-        <button id="btn-help-close" class="primary-btn">知道了</button>
       </div>
     </div>
   </div>
