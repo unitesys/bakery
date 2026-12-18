@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>烘焙大作戰 | 3D 烘焙坊經營模擬</title>
-  <script type="module" crossorigin src="./assets/index-qKFXP_W8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DyHSkT3C.css">
+  <script type="module" crossorigin src="./assets/index-Ba72PILY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BmhjXVv4.css">
 </head>
 <body>
   <!-- 3D 畫布與世界浮動標籤 -->
@@ -30,10 +30,15 @@
 
     <div class="hud-group goal-group">
       <div class="cash-readout">
-        <span class="label">💰 現金 / 目標</span>
-        <strong id="ui-cash">$10,000 / $25,000</strong>
+        <span class="label" id="ui-goal-label">💰 現金｜目標：10天 或 結餘 $5,000</span>
+        <strong id="ui-cash">$10,000</strong>
       </div>
       <div class="goal-bar"><div id="ui-goal-bar" class="goal-bar-fill"></div></div>
+      <div class="cash-summary-row">
+        <span>收入 <strong id="ui-income" class="val-in">$0</strong></span>
+        <span>支出 <strong id="ui-expense" class="val-out">$0</strong></span>
+        <span>結餘 <strong id="ui-balance">$0</strong></span>
+      </div>
     </div>
 
     <div class="hud-group">
@@ -50,12 +55,34 @@
         <strong id="ui-staff-count">0 人</strong>
       </div>
       <div class="btn-group">
-        <button id="btn-cam-reset" class="icon-btn" title="重置視角｜右鍵拖曳旋轉、滾輪縮放、左鍵平移｜單指旋轉、雙指縮放與平移">🎯</button>
-        <button id="btn-mute" class="icon-btn" title="開關音效">🔊</button>
-        <button id="btn-menu" class="icon-btn" title="關卡選單">🏠</button>
+        <button id="btn-cam-reset" class="icon-btn" title="重置視角">🎯 視角</button>
+        <button id="btn-help" class="icon-btn" title="遊戲操作說明">❓ 說明</button>
+        <button id="btn-mute" class="icon-btn" title="聲音設定" aria-label="聲音設定" aria-haspopup="dialog">🔊 音效</button>
+        <button id="btn-menu" class="icon-btn" title="關卡選單">🏠 選單</button>
       </div>
     </div>
   </header>
+
+  <dialog id="audio-panel" aria-labelledby="audio-heading">
+    <form method="dialog">
+      <div class="audio-heading">
+        <h2 id="audio-heading">聲音設定</h2>
+        <button aria-label="關閉聲音設定" class="secondary-btn">✕</button>
+      </div>
+      <div class="audio-channel">
+        <label><input id="music-on" type="checkbox"> 🎵 背景音樂</label>
+        <output id="music-value" for="music-volume"></output>
+        <input id="music-volume" type="range" min="0" max="100" aria-label="背景音樂音量">
+      </div>
+      <div class="audio-channel">
+        <label><input id="effects-on" type="checkbox"> 🔔 遊戲音效與環境音</label>
+        <output id="effects-value" for="effects-volume"></output>
+        <input id="effects-volume" type="range" min="0" max="100" aria-label="遊戲音效與環境音音量">
+      </div>
+      <button class="primary-btn">完成</button>
+    </form>
+  </dialog>
+
 
   <!-- 建造模式提示條 -->
   <div id="build-banner" class="build-banner hidden">
@@ -122,9 +149,47 @@
       <div class="title-body">
         <h3>選擇挑戰關卡</h3>
         <div id="stage-list" class="stage-grid"></div>
+        <div class="controls-hint-box">
+          <strong>🖱️ 操作說明：</strong>
+          右鍵拖曳 <b>旋轉視角</b> ｜ 左鍵拖曳地板 <b>平移畫面</b> ｜ 滾輪 <b>縮放</b> ｜ 左鍵按住店員 <b>拖曳移動</b> ｜ <b>R</b> 旋轉設備 ｜ <b>Space</b> 暫停
+        </div>
         <div class="title-actions">
+          <button id="title-audio" class="secondary-btn" aria-haspopup="dialog">🔊 聲音設定</button>
           <button id="btn-start-game" class="primary-btn">開始營業 ▶</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 每日營業結束結算總計視窗 -->
+  <div id="day-summary-modal" class="modal-backdrop hidden">
+    <div class="result-card day-summary-card">
+      <h2 id="day-summary-title">🌙 第 1 天營業總計</h2>
+      <div id="day-summary-stats" class="result-stats"></div>
+      <h4 class="day-rank-title">🏆 今日銷售排行</h4>
+      <div id="day-summary-ranking" class="day-ranking-list"></div>
+      <div class="title-actions">
+        <button id="btn-next-day" class="primary-btn">確認，進入第 2 天 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 操作說明視窗 -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="result-card help-card">
+      <h2>📖 操作說明</h2>
+      <div class="help-list">
+        <div><strong>🔄 旋轉視角</strong>：按住<b>滑鼠右鍵</b>拖曳（左右 360° 旋轉、上下調整俯仰角）</div>
+        <div><strong>✋ 平移畫面</strong>：在地板空白處按住<b>滑鼠左鍵</b>拖曳</div>
+        <div><strong>🔍 縮放鏡頭</strong>：滾動<b>滑鼠滾輪</b>；點右上角 <b>🎯</b> 重置預設視角</div>
+        <div><strong>📱 觸控操作</strong>：單指拖曳旋轉視角、雙指捏合縮放與平移</div>
+        <div><strong>🏗️ 設備管理</strong>：點選設備可免費<b>移動位置</b>或<b>拆除退費 70%</b>；安置／移動時按 <b>R</b> 旋轉、右鍵或 <b>Esc</b> 取消</div>
+        <div><strong>👨‍🍳 店員調度</strong>：直接用<b>滑鼠左鍵按住店員</b>可拖曳移動（放到收銀台旁自動進入收銀並面向櫃檯）</div>
+        <div><strong>📦 原料採購</strong>：選好數量後於左側<b>🛒 購物清單</b>一次送出；倉庫滿時可按 <b>🗑️</b> 丟棄材料釋出空間</div>
+        <div><strong>⏸️ 暫停／倍速</strong>：按 <b>Space（空白鍵）</b> 暫停或繼續，右上可切換 <b>1x / 2x</b> 速度</div>
+      </div>
+      <div class="title-actions">
+        <button id="btn-help-close" class="primary-btn">知道了</button>
       </div>
     </div>
   </div>
