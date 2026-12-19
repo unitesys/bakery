@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>烘焙大作戰 V2.0 開發版</title>
+  <title>烘焙小當家 V2.0 開發版</title>
   <link rel="icon" type="image/png" sizes="128x128" href="./favicon.png" />
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="./favicon.png" />
-  <script type="module" crossorigin src="./assets/game-DuiAzLZ4.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/icons-DFI-SunK.js">
-  <link rel="stylesheet" crossorigin href="./assets/icons-B4st_lj0.css">
+  <script type="module" crossorigin src="./assets/game-B7r3tJkh.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-RIyUH-9Z.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DUp3j0R9.css">
 </head>
 <body>
   <!-- 3D 畫布與世界浮動標籤 -->
@@ -60,11 +60,14 @@
       <div class="sys-dropdown">
         <button id="btn-sys-menu" class="icon-btn" aria-haspopup="menu" aria-expanded="false">⚙️<span class="btn-label-mobile-hide"> 系統</span> ▾</button>
         <div id="sys-dropdown-menu" class="sys-dropdown-menu hidden" role="menu">
+          <button id="btn-save-json" class="sys-menu-item" role="menuitem">💾 存檔</button>
+          <button id="btn-load-json" class="sys-menu-item" role="menuitem">📂 回存</button>
           <button id="btn-cam-reset" class="sys-menu-item" role="menuitem">🎯 重置視角</button>
           <button id="btn-help" class="sys-menu-item" role="menuitem">❓ 遊戲說明</button>
           <button id="btn-mute" class="sys-menu-item" role="menuitem" aria-haspopup="dialog">🔊 聲音設定</button>
           <button id="btn-menu" class="sys-menu-item" role="menuitem">🏠 關卡選單</button>
         </div>
+        <input id="input-load-json" type="file" accept=".json,application/json" class="hidden" />
       </div>
     </div>
   </header>
@@ -150,7 +153,8 @@
     <div class="title-card">
       <div class="title-banner">
         <div class="title-overlay">
-          <h1><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20550%20144'%20role='img'%20aria-label='烘焙大作戰'%3e%3cdefs%3e%3cpath%20id='fire'%20d='M7%2031Q8%2038%209%2046M23%2011Q21%2044%2019%2055Q17%2074%205%2086M38%2027L29%2039M21%2062Q26%2066%2032%2077'/%3e%3cg%20id='letters'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cg%20transform='translate(17%2025)%20rotate(-6%2050%2050)'%3e%3cuse%20xlink:href='%23fire'/%3e%3cpath%20d='M44%2032Q65%2032%2092%2027M55%2012L56%2059M80%208L77%2057M39%2062Q67%2058%2096%2058M56%2074Q51%2082%2040%2089M76%2072Q87%2079%2092%2087'/%3e%3c/g%3e%3cg%20transform='translate(122%2017)%20rotate(3%2050%2050)'%3e%3cuse%20xlink:href='%23fire'/%3e%3cpath%20d='M62%206L68%2013M44%2024Q65%2021%2091%2020M53%2035L58%2045M83%2031L76%2047M39%2054Q64%2050%2096%2049M48%2068L50%2092M49%2068Q69%2065%2089%2065L86%2089M51%2090L86%2088'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20transform='translate(223%206)%20rotate(-6%2050%2050)%20scale(1.06%201.13)'%3e%3cpath%20stroke-width='inherit'%20d='M10%2041Q49%2037%2091%2035M51%209Q50%2039%2043%2056Q34%2079%209%2088M53%2044Q69%2075%2091%2086'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20transform='translate(333%2019)%20rotate(4%2050%2050)'%3e%3cpath%20d='M32%209Q23%2032%205%2048M23%2031Q24%2061%2021%2092M56%208Q50%2029%2037%2046M51%2028L94%2024M63%2031Q62%2062%2064%2092M65%2049L88%2047M65%2071L91%2068'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20stroke-width='var(--detail,inherit)'%20transform='translate(438%2013)%20rotate(-5%2050%2050)'%3e%3cpath%20d='M5%2010L6%2025L23%2024L24%209ZM36%209L36%2024L52%2023L53%208ZM8%2038L10%2066L50%2064L51%2036ZM11%2052L49%2050M30%2038L30%2092M4%2080L54%2077M58%2040L94%2033M68%207Q68%2064%2087%2086Q97%2099%2098%2077M91%2049Q77%2077%2055%2091M84%2011L91%2019'/%3e%3c/g%3e%3c/g%3e%3c/defs%3e%3cuse%20xlink:href='%23letters'%20transform='translate(0%208)'%20stroke='%239a441c'%20stroke-width='26'/%3e%3cuse%20xlink:href='%23letters'%20stroke='%23fff8da'%20stroke-width='27'/%3e%3cuse%20xlink:href='%23letters'%20style='--accent:%23cf4813;--detail:9.6'%20stroke='%23743119'%20stroke-width='12'/%3e%3c/svg%3e" alt="烘焙大作戰" width="550" height="144"></h1>
+          <h1><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%20550%20144'%20role='img'%20aria-label='烘焙小當家'%3e%3cdefs%3e%3cpath%20id='fire'%20d='M7%2031Q8%2038%209%2046M23%2011Q21%2044%2019%2055Q17%2074%205%2086M38%2027L29%2039M21%2062Q26%2066%2032%2077'/%3e%3cg%20id='letters'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cg%20transform='translate(17%2025)%20rotate(-6%2050%2050)'%3e%3cuse%20xlink:href='%23fire'/%3e%3cpath%20d='M44%2032Q65%2032%2092%2027M55%2012L56%2059M80%208L77%2057M39%2062Q67%2058%2096%2058M56%2074Q51%2082%2040%2089M76%2072Q87%2079%2092%2087'/%3e%3c/g%3e%3cg%20transform='translate(122%2017)%20rotate(3%2050%2050)'%3e%3cuse%20xlink:href='%23fire'/%3e%3cpath%20d='M62%206L68%2013M44%2024Q65%2021%2091%2020M53%2035L58%2045M83%2031L76%2047M39%2054Q64%2050%2096%2049M48%2068L50%2092M49%2068Q69%2065%2089%2065L86%2089M51%2090L86%2088'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20transform='translate(223%206)%20rotate(-6%2050%2050)%20scale(1.06%201.13)'%3e%3cpath%20d='M51%2010Q50%2039%2051%2078Q51%2096%2032%2086M23%2038Q18%2056%206%2066M76%2036Q85%2045%2094%2061'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20stroke-width='var(--detail,inherit)'%20transform='translate(333%2017)%20rotate(4%2050%2050)'%3e%3cpath%20d='M20%208L28%2016M49%203L50%2025M80%206L71%2015M8%2039L8%2027Q47%2024%2092%2024L91%2037M27%2039L28%2053L73%2052L74%2038ZM15%2066L17%2096L84%2094L85%2064ZM17%2081L84%2079M50%2066L50%2094'/%3e%3c/g%3e%3cg%20stroke='var(--accent,inherit)'%20stroke-width='var(--detail,inherit)'%20transform='translate(438%2012)%20rotate(-5%2050%2050)'%3e%3cpath%20d='M46%204L53%2011M9%2032L10%2022Q51%2019%2091%2019L90%2031M26%2036L75%2034M47%2036Q34%2048%2012%2053M40%2043Q57%2057%2055%2080Q54%20100%2035%2091M44%2055Q31%2066%2012%2070M50%2070Q31%2084%208%2089M79%2046L62%2059M59%2039Q68%2071%2094%2085'/%3e%3c/g%3e%3c/g%3e%3c/defs%3e%3cuse%20xlink:href='%23letters'%20transform='translate(0%208)'%20stroke='%239a441c'%20stroke-width='26'/%3e%3cuse%20xlink:href='%23letters'%20stroke='%23fff8da'%20stroke-width='27'/%3e%3cuse%20xlink:href='%23letters'%20style='--accent:%23cf4813;--detail:9.6'%20stroke='%23743119'%20stroke-width='12'/%3e%3c/svg%3e" alt="烘焙小當家" width="550" height="144"></h1>
+          <p class="title-tagline">搶烤出爐・人氣爆棚的烘焙坊</p>
         </div>
       </div>
       <div class="title-body">
@@ -163,6 +167,7 @@
         <div class="title-actions">
           <button id="title-guide" class="secondary-btn" title="另開說明視窗">📖 遊戲說明</button>
           <button id="title-audio" class="secondary-btn" aria-haspopup="dialog">🔊 聲音設定</button>
+          <button id="title-load-json" class="secondary-btn" title="從本機讀取 JSON 存檔繼續經營">📂 讀取存檔</button>
           <nav class="game-versions" aria-label="遊戲版本">
             <a id="version-one" href="./v1/index.html" target="_blank" rel="noopener" title="另開第一版遊戲">歷史版本 · V1.0 ↗</a>
             <span>V2.0 開發版</span>
